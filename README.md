@@ -53,3 +53,38 @@ Determinar **si ese _paquete_ puede ser entregado por una _persona_ en un determ
 - Mencionar un mensaje que sea una orden y otro que sea una consulta
 - En tu solución, el mensajero es un atributo del paquete o no? Por qué? Pensar como sería la manera alternativa.
 - Revisá que no haya quedado precálculo en el peso de Sara
+
+### Respuestas
+
+## ¿Cuáles son los polimorfismos?
+
+- **Tipo polimórfico:** el **destino** de entrega (`matrix` y `puenteDeBrooklyn`).
+- **Tipo polimórfico:** el **mensajero** (`jeanGray`, `neo`, `saraConnor`).
+
+**Mensajes polimórficos:**
+- `puedeEntregarElPaqueteElMensajero(mensajero)` y `precioDeEnvio()`: implementados por `matrix` y `puenteDeBrooklyn`, cada uno con su propia lógica de negocios.
+- `puedeLlamar()` y `peso()`: implementados por `jeanGray`, `neo` y `saraConnor`, cada uno con su propia forma de responder al metodo consulta.
+
+**Quiénes usan los mensajes polimórficos:**
+- `paquete` envía `puedeEntregarElPaqueteElMensajero(mensajero)` y `precioDeEnvio()` a su `destinoDeEntrega`.
+- `matrix` y `puenteDeBrooklyn` envían `puedeLlamar()` y `peso()` al `mensajero` recibido por parámetro.
+
+**Quiénes implementan los mensajes polimórficos:**
+- `matrix` y `puenteDeBrooklyn` implementan `puedeEntregarElPaqueteElMensajero(mensajero)` y `precioDeEnvio()`.
+- `jeanGray`, `neo` y `saraConnor` implementan `puedeLlamar()` y `peso()`.
+
+## Mensaje de orden y mensaje de consulta
+
+- **Orden:** `saraViajaEnMoto()` — modifica el estado interno de `saraConnor` (su peso y su vehículo actual) y no devuelve/retorna un valor.
+- **Consulta:** `estaEnUnVehiculo()` — devuelve un valor booleano sin modificar el estado interno del objeto.
+
+## ¿En tu solución, el mensajero es un atributo del paquete o no? ¿Por qué? Pensar como sería la manera alternativa.
+
+En mi solución el mensajero se pasa como **parámetro** en cada mensaje (por ejemplo, en `paquetePuedeSerEntregadoPor(mensajero)`), no se guarda como atributo
+ del `paquete`. La razón fue que en la relación entre un `paquete` y un `mensajero` es **eventual**, no duradera, ya que un mismo paquete puede ser evaluado 
+ en distintos momentos por distintos mensajeros (Neo, Jean Gray, Sara Connor) para ver quién puede entregarlo, y no existe una pertenencia fija de un paquete
+ a un mensajero en particular. Al ser una relación **eventual**, considere que corresponde usar un parámetro para `mensajero` y no un atributo.
+
+La alternativa de usar un atributo (`var mensajero`) requeriría además decidir con qué valor inicializarlo y agregar un método para cambiarlo entre los tres 
+mensajeros existentes, lo cual complica el diseño sin necesidad, ya que el enunciado solo pide identificar si un mensajero puede entregar el paquete, no 
+que el paquete recuerde a uno en particular.
